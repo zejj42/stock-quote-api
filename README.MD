@@ -41,7 +41,11 @@ A RESTful API service built using Flask to fetch real-time stock quotes. This se
    ```bash
    cd stock-quote-api
    ```
-3. Start the Docker containers:
+3. Create a `.env` file and fill in your keys. `ADMIN_API_KEY` is any value you choose, and `ALPHAVANTAGE_API_KEY` comes from [Alpha Vantage](https://www.alphavantage.co/support/#api-key):
+   ```bash
+   cp .env.example .env
+   ```
+4. Start the Docker containers:
    ```bash
    docker-compose up
    ```
@@ -57,13 +61,13 @@ curl -X GET http://localhost:5001/quote/AAPL
 To check the cost counter (Admin only):
 
 ```bash
-curl -X GET http://localhost:5001/cost -H "x-api-key: REMOVED"
+curl -X GET http://localhost:5001/cost -H "x-api-key: <your admin key>"
 ```
 
 To reset cost counter (Admin only):
 
 ```bash
-curl -X POST http://localhost:5001/reset_cost -H "x-api-key: REMOVED"
+curl -X POST http://localhost:5001/reset_cost -H "x-api-key: <your admin key>"
 ```
 
 ## Endpoints
@@ -130,4 +134,4 @@ If a specific IP source exceeds the limit, the service will return a `429 Too Ma
 
 ## Handling of Sensitive Information
 
-In this codebase, API keys and other confidential configurations are directly embedded within the `configurations.py` file. In a production-grade application, it's essential to store these sensitive pieces of information as environment variables or utilize a secure secret management service to prevent potential exposure.
+API keys are read from environment variables, which Docker Compose loads from a local `.env` file. That file is ignored by Git and left out of the Docker image.

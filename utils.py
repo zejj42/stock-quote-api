@@ -10,7 +10,7 @@ def requires_auth(f):
     @wraps(f)
     def decorated(*args, **kwargs):
         api_key = request.headers.get("x-api-key")
-        if api_key == Config.ADMIN_API_KEY:
+        if api_key and api_key == Config.ADMIN_API_KEY:
             return f(*args, **kwargs)
         return build_error(UNAUTHORIZED, 401)
 
