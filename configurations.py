@@ -1,8 +1,11 @@
+import os
+
+
 class Config:
-    ADMIN_API_KEY = "REMOVED"
+    ADMIN_API_KEY = os.environ["ADMIN_API_KEY"]
     
     API_NAME = 'AlphaVantage'
-    ALPHAVANTAGE_API_KEY = "REMOVED"
+    ALPHAVANTAGE_API_KEY = os.environ["ALPHAVANTAGE_API_KEY"]
     ALPHAVANTAGE_API_URL = "https://www.alphavantage.co/query"
     
     APP_HOST = "0.0.0.0"
@@ -12,4 +15,3 @@ class Config:
     CACHE_HOST = "redis"
     CACHE_PORT = 6379
     CACHE_DB = 0
-    
